@@ -35,7 +35,11 @@ Other Python packages: typing
 Configure credentials inside main.py:
 
 username = "your_username"
+
 display_name = "Your Display Name"
+
 email = "your_email@example.com"
+
 password = "your_password"
+
 MODE = "likes"   # choose: "likes", "retweets", or "posts"
