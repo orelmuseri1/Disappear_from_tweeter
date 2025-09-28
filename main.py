@@ -232,17 +232,6 @@ with sync_playwright() as p:
     except Exception as e:
         print(f"Login page not found: {e}. Assuming already logged in.")
 
-    # input("🔐 התחבר ידנית לטוויטר ואז לחץ Enter כאן...")
-
-
-    # page.click('[data-testid="UserAvatar-Container-Orelmuseri"] a')
-    # page.wait_for_timeout(1000)
-    #
-    # page.click('a[href="/Orelmuseri/with_replies"]')
-    # page.wait_for_timeout(1000)
-    #
-    # page.click('a[href="/Orelmuseri/likes"]')
-
     # page.wait_for_timeout(10000)
 
     while True :
