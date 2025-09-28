@@ -2,17 +2,20 @@ from playwright.sync_api import sync_playwright
 import random
 from playwright.async_api import Locator
 from playwright.sync_api import Page
-from typing import Literal
 
 BASE = "https://x.com"
-Mode = Literal["retweets", "posts", "likes"]
 username = ''
 display_name = ''
 email = ''
 password = ''
-# MODE = "posts"
+'''
+for MODE:
+    choose: "likes"    to remove all likes you did
+            "retweets" to undo all the retweets you did
+            "posts"    to remove all the posts you created!
+'''
 MODE = "likes"
-def goto_section(page: Page, mode: Mode):
+def goto_section(page: Page, mode: str):
     if mode == "retweets":
         url = f"{BASE}/{username}"
     elif mode == "posts":
@@ -91,7 +94,7 @@ def delete_post(tweet: Locator, page: Page, i: int):
         print("this is not my post trying to undo repost")
         return undo_repost(tweet, page, i)
 
-def collect_and_process(page: Page, mode: Mode = 'likes', target=20, max_stalls=3 ) -> int:
+def collect_and_process(page: Page, mode: str = 'likes', target=20, max_stalls=3 ) -> int:
     seen = set()
     stalls = 0
     processed = 0
@@ -217,7 +220,7 @@ with sync_playwright() as p:
 
     while True :
         goto_section(page,mode=MODE)
-        page.wait_for_timeout(10000)
+        page.wait_for_timeout(1000)
 
         tweets = collect_and_process(page, target=10000,mode = MODE)
 
