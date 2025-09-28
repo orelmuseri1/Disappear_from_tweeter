@@ -158,25 +158,6 @@ def collect_and_process(page: Page, mode: Mode = 'likes', target=20, max_stalls=
     print(f"Processed {processed} tweets (attempted undo repost).")
     return processed
 
-# def download_media(url, filename, directory=media_dir):
-#     """Download media file from URL and save to directory with filename."""
-#     try:
-#         response = requests.get(url, stream=True)
-#         if response.status_code == 200:
-#             # Ensure unique filename by appending timestamp if needed
-#             base, ext = os.path.splitext(filename)
-#             filepath = os.path.join(directory, f"{base}_{int(time.time())}{ext}")
-#             with open(filepath, 'wb') as f:
-#                 for chunk in response.iter_content(1024):
-#                     if chunk:
-#                         f.write(chunk)
-#             print(f"Saved media: {filepath}")
-#         else:
-#             print(f"Failed to download {url}: Status code {response.status_code}")
-#     except Exception as e:
-#         print(f"Error downloading {url}: {e}")
-
-
 USER_DATA_DIR = "my_twitter_profile"
 
 with sync_playwright() as p:
